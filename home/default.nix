@@ -5,6 +5,7 @@
     ./neovim.nix
     ./bash.nix
     ./starship.nix
+    ./gnome.nix
   ];
 
   home.username = "ruc";
