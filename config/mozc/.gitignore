@@ -1,0 +1,6 @@
+# ~/.config/mozc はディレクトリごとこの場所への symlink。
+# 学習履歴・ロック・暗号鍵などは管理しない。設定だけ追跡する（ユーザー辞書は非公開のため除外）。
+*
+!.gitignore
+!config1.db
+!ibus_config.textproto
