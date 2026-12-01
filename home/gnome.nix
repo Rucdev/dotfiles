@@ -1,17 +1,4 @@
-{ lib, pkgs, ... }:
-let
-  # ログイン直後は gnome-shell が入力ソースを読む時点で IBus がまだ準備できておらず、
-  # mozc-jp が見つからないため既定の us 配列にフォールバックしてしまう。
-  # IBus の起動を待ってから ibus restart し、gnome-shell に入力ソースを読み直させる。
-  ibusReloadForJpLayout = pkgs.writeShellScript "ibus-reload-for-jp-layout" ''
-    for _ in $(seq 30); do
-      /usr/bin/ibus engine >/dev/null 2>&1 && break
-      sleep 1
-    done
-    sleep 2
-    /usr/bin/ibus restart
-  '';
-in
+{ lib, ... }:
 {
   dconf.settings = {
     # 入力ソースは mozc-jp だけにする。
@@ -22,13 +9,13 @@ in
     };
   };
 
-  xdg.configFile."autostart/ibus-reload-for-jp-layout.desktop".text = ''
-    [Desktop Entry]
-    Type=Application
-    Name=Reload IBus for JP layout
-    Exec=${ibusReloadForJpLayout}
-    OnlyShowIn=GNOME;
-    NoDisplay=true
-    X-GNOME-Autostart-Phase=Applications
+  # ibus-daemon は有効なら /var/cache/ibus のシステムキャッシュを優先して読む。
+  # そこは root で生成されるので ~/.config/mozc/ibus_config.textproto が反映されず、
+  # mozc-jp の layout が "default" になって GNOME が us 配列にフォールバックする。
+  # --cache=refresh で起動のたびにユーザー権限でエンジン情報を作り直させる。
+  xdg.configFile."systemd/user/org.freedesktop.IBus.session.GNOME.service.d/cache-refresh.conf".text = ''
+    [Service]
+    ExecStart=
+    ExecStart=sh -c 'exec /usr/bin/ibus-daemon --panel disable --cache=refresh $([ "$XDG_SESSION_TYPE" = "x11" ] && echo "--xim")'
   '';
 }
