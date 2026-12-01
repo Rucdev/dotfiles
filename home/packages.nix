@@ -6,6 +6,7 @@
 
     git
     gh
+    glab      # GitLab CLI
     ghq       # リポジトリを ~/ghq 配下に整理して clone
     lazygit   # git の TUI
     nh        # nicer home-manager UX: `nh home switch ~/dotfiles`
