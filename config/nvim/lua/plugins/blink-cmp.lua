@@ -5,8 +5,7 @@ return {
     keymap = {
       preset = "default",
       ["<C-y>"] = { "select_and_accept" },
-      ["<CR>"] = { "accept", "fallback" },
-      ["<Tab>"] = { "snippet_forward", "fallback" },
+      ["<Tab>"] = { "select_and_accept", "snippet_forward", "fallback" },
       ["<S-Tab>"] = { "snippet_backward", "fallback" },
     },
     appearance = {
