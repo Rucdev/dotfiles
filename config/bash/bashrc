@@ -42,3 +42,10 @@ fi
 export PATH="$HOME/.grok/bin:$PATH"
 [[ -r "$HOME/.grok/completions/bash/grok.bash" ]] && source "$HOME/.grok/completions/bash/grok.bash"
 # <<< grok installer <<<
+
+# direnv: ディレクトリに入ると .envrc (nix flake の devShell など) を自動で読み込む。
+# programs.direnv は home-manager で入れているが、programs.bash を使っていないのでフックは自分で書く。
+# プロンプトを書き換えるもの (starship など) より後に置く。
+if command -v direnv >/dev/null 2>&1; then
+    eval "$(direnv hook bash)"
+fi
